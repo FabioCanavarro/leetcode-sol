@@ -6,16 +6,28 @@
 #         self.right = right
 class Solution:
     def maxDepth(self, root: TreeNode | None) -> int:
-        def travel(node):
-            if node == None:
-                return 0
-
-            le = travel(node.left)
-            re = travel(node.right)
-
-            if le > re:
-                return le + 1
+        if root is None:
+            return 0
+    
+        stack = [(root, False)]
+        height = {}
+    
+        while stack:
+            node, visited = stack.pop()
+    
+            if not visited:
+                stack.append((node, True))
+                if node.left != None:
+                    stack.append((node.left, False))
+                if node.right != None:
+                    stack.append((node.right, False))
             else:
-                return re + 1
-        
-        return travel(root)
+                l = height.get(node.left,0)
+                r = height.get(node.right,0)
+                if l> r:
+                    height[node] = l + 1
+                else:
+                    height[node] = r + 1
+        return height[root]
+
+ 
