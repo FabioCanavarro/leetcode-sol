@@ -1,22 +1,21 @@
 class Solution:
     def longestCommonSubsequence(self, x: str, y: str) -> int:
-        # Most brute force way lol with memo
         n, m = len(x), len(y)
-        memo = [[-1] * m for _ in range(n)]
-        def dfs_memo(i,j):
-            if ((i) >= len(x)) or ((j) >= len(y)):
-                return 0
 
-            if memo[i][j] != -1:
-                return memo[i][j]
+        prev = [0] * (m + 1)
+        cur = [0] * (m + 1)
 
-            if x[i] == y[j]:
-                memo[i][j] = 1 + dfs_memo(i+1, j+1)
-                return memo[i][j]
-            else:
-                a = dfs_memo(i+1,j)
-                b = dfs_memo(i,j+1)
-                memo[i][j] = max(a,b)
-                return memo[i][j]
+        for i in range(1, n + 1):
+            ch_x = x[i - 1]
+            cur[0] = 0
+            for j in range(1, m + 1):
+                if ch_x == y[j - 1]:
+                    cur[j] = 1 + prev[j - 1]
+                else:
+                    a = prev[j]
+                    b = cur[j - 1]
+                    cur[j] = a if a > b else b
 
-        return dfs_memo(0,0)
+            prev, cur = cur, prev
+
+        return prev[m]
